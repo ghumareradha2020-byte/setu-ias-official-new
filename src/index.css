@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #030305;
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+}
+
+@keyframes cinematicFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+    letter-spacing: 0.48em;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    letter-spacing: 0.34em;
+  }
+}
+
+@keyframes metallicSheen {
+  0% {
+    background-position: -180% center;
+  }
+  100% {
+    background-position: 220% center;
+  }
+}
+
+@keyframes flareSweep {
+  0%, 100% {
+    transform: translateX(-18%) scaleX(0.92);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateX(18%) scaleX(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes corePulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(0.95);
+    opacity: 0.88;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.15);
+    opacity: 1;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-title-entrance {
+  animation: cinematicFadeUp 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.cinematic-chrome-text {
+  background: linear-gradient(
+    110deg,
+    #b8b8be 0%,
+    #ffffff 22%,
+    #9ca3af 38%,
+    #fff7ed 50%,
+    #d1d5db 64%,
+    #ffffff 82%,
+    #9ca3af 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: metallicSheen 6.5s linear infinite;
+  text-shadow:
+    0 2px 18px rgba(255, 255, 255, 0.16),
+    0 0 32px rgba(251, 146, 60, 0.25);
+}
+
+.animate-flare-sweep {
+  animation: flareSweep 7s ease-in-out infinite;
+}
+
+.animate-core-pulse {
+  animation: corePulse 3.6s ease-in-out infinite;
+}
+
+.animate-float-subtle {
+  animation: floatSlow 5s ease-in-out infinite;
+}
