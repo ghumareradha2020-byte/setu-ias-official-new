@@ -1,32 +1,39 @@
 import React, { useEffect, useState } from 'react';
 
 export default function CompactCountdown() {
-  // 👇 HI DATE BADAL - Tula jevha Launch karaychay tevha chi Date tak
-  // Format: YYYY-MM-DDTHH:MM:SS - Example: 15 Jan 2027, Sakali 10 vajta
-  const LAUNCH_DATE = new Date("2027-01-15T10:00:00+05:30").getTime();
+  // 👇 PUNE - PROPER - LAUNCH DATE
+  // 15 Jan 2027 - Sakali 10:00 AM - Pune Time (Asia/Kolkata +05:30)
+  // 17 Days pahije asel tar hi Date badal: "2026-12-30T10:00:00+05:30"
+  const LAUNCH_DATE_STR = "2027-01-15T10:00:00+05:30";
 
-  const [timeLeft, setTimeLeft] = useState({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0,
-  });
+  const getPuneNow = () => {
+    // Phone USA / UK / kuthehi aso - Pune chach Time ghenar
+    const now = new Date();
+    const puneTimeStr = now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" });
+    return new Date(puneTimeStr).getTime();
+  };
+
+  const getTimeLeft = () => {
+    const launch = new Date(LAUNCH_DATE_STR).getTime();
+    const now = getPuneNow();
+    const diff = Math.max(0, launch - now);
+    return {
+      days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+      hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+      minutes: Math.floor((diff / 1000 / 60) % 60),
+      seconds: Math.floor((diff / 1000) % 60),
+    };
+  };
+
+  const [timeLeft, setTimeLeft] = useState(getTimeLeft);
 
   useEffect(() => {
-    const updateTimer = () => {
-      const diff = Math.max(0, LAUNCH_DATE - Date.now());
-      setTimeLeft({
-        days: Math.floor(diff / (1000 * 60 * 60 * 24)),
-        hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
-        minutes: Math.floor((diff / 1000 / 60) % 60),
-        seconds: Math.floor((diff / 1000) % 60),
-      });
-    };
-
-    updateTimer();
-    const interval = setInterval(updateTimer, 1000);
+    const interval = setInterval(() => {
+      setTimeLeft(getTimeLeft());
+    }, 1000);
     return () => clearInterval(interval);
-  }, [LAUNCH_DATE]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const items = [
     { label: 'DAYS', value: String(timeLeft.days).padStart(2, '0') },
