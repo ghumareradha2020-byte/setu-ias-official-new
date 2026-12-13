@@ -1,22 +1,13 @@
 import React, { useEffect, useState } from 'react';
 
 export default function CompactCountdown() {
-  // 👇 PUNE - PROPER - LAUNCH DATE
-  // 15 Jan 2027 - Sakali 10:00 AM - Pune Time (Asia/Kolkata +05:30)
-  // 17 Days pahije asel tar hi Date badal: "2026-12-30T10:00:00+05:30"
-  const LAUNCH_DATE_STR = "2027-01-01T10:00:00+05:30";
-
-  const getPuneNow = () => {
-    // Phone USA / UK / kuthehi aso - Pune chach Time ghenar
-    const now = new Date();
-    const puneTimeStr = now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" });
-    return new Date(puneTimeStr).getTime();
-  };
+  // 👇 1 JAN 2027 - Sakali 10:00 AM - Pune Time - 100% FINAL
+  // Aaj 13 Dec = 18 Days, Udya 14 Dec = 17 Days, Parva = 16 Days...
+  // Roz - Days 1 ne kami, Hour-Min pan Pune Time nusar kami honar
+  const LAUNCH_TIME = new Date("2027-01-01T10:00:00+05:30").getTime();
 
   const getTimeLeft = () => {
-    const launch = new Date(LAUNCH_DATE_STR).getTime();
-    const now = getPuneNow();
-    const diff = Math.max(0, launch - now);
+    const diff = Math.max(0, LAUNCH_TIME - Date.now());
     return {
       days: Math.floor(diff / (1000 * 60 * 60 * 24)),
       hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
