@@ -4,7 +4,7 @@ export default function CompactCountdown() {
   // 👇 PUNE - PROPER - LAUNCH DATE
   // 15 Jan 2027 - Sakali 10:00 AM - Pune Time (Asia/Kolkata +05:30)
   // 17 Days pahije asel tar hi Date badal: "2026-12-30T10:00:00+05:30"
-  const LAUNCH_DATE_STR = "2027-01-15T10:00:00+05:30";
+  const LAUNCH_DATE_STR = "2027-01-01T10:00:00+05:30";
 
   const getPuneNow = () => {
     // Phone USA / UK / kuthehi aso - Pune chach Time ghenar
