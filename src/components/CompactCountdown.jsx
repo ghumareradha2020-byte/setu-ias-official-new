@@ -1,9 +1,12 @@
 import React, { useEffect, useState } from 'react';
 
-export default function CompactCountdown({ days = 30 }) {
-  const [targetTime] = useState(() => Date.now() + days * 24 * 60 * 60 * 1000);
+export default function CompactCountdown() {
+  // 👇 HI DATE BADAL - Tula jevha Launch karaychay tevha chi Date tak
+  // Format: YYYY-MM-DDTHH:MM:SS - Example: 15 Jan 2027, Sakali 10 vajta
+  const LAUNCH_DATE = new Date("2027-01-15T10:00:00+05:30").getTime();
+
   const [timeLeft, setTimeLeft] = useState({
-    days: days,
+    days: 0,
     hours: 0,
     minutes: 0,
     seconds: 0,
@@ -11,7 +14,7 @@ export default function CompactCountdown({ days = 30 }) {
 
   useEffect(() => {
     const updateTimer = () => {
-      const diff = Math.max(0, targetTime - Date.now());
+      const diff = Math.max(0, LAUNCH_DATE - Date.now());
       setTimeLeft({
         days: Math.floor(diff / (1000 * 60 * 60 * 24)),
         hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
@@ -23,7 +26,7 @@ export default function CompactCountdown({ days = 30 }) {
     updateTimer();
     const interval = setInterval(updateTimer, 1000);
     return () => clearInterval(interval);
-  }, [targetTime]);
+  }, [LAUNCH_DATE]);
 
   const items = [
     { label: 'DAYS', value: String(timeLeft.days).padStart(2, '0') },
